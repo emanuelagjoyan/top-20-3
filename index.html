@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Մեծ Խաղացանկ (24 Թեմա) - Special Effects</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 10px;
+            user-select: none;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 5px;
+            margin-top: 5px;
+            font-size: 22px;
+        }
+
+        /* === SCOREBOARD AREA === */
+        .game-header-area {
+            display: none; 
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto 5px auto;
+        }
+
+        .scoreboard {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .team-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 5px 10px;
+            border: 3px solid #eee;
+            border-radius: 8px;
+            transition: 0.3s;
+            background: #fdfdfd;
+            flex: 1;
+        }
+
+        .team-box.active-turn {
+            background-color: #e8f5e9;
+            border-color: #28a745;
+            box-shadow: 0 0 10px rgba(40, 167, 69, 0.3);
+            transform: scale(1.01);
+            z-index: 10;
+        }
+
+        .team-header {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2px;
+        }
+
+        .team-name-input {
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            background: transparent;
+            border-bottom: 1px solid #ccc;
+            width: 55%;
+            outline: none;
+        }
+
+        .team-score {
+            font-size: 32px;
+            font-weight: 900;
+            color: #333;
+            line-height: 1;
+        }
+
+        .answer-area {
+            display: flex;
+            width: 100%;
+            gap: 4px;
+            margin-top: 4px;
+        }
+
+        .answer-input {
+            flex: 1;
+            padding: 5px;
+            font-size: 14px;
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            outline: none;
+        }
+        .answer-input:focus { border-color: #007bff; }
+
+        .check-btn {
+            padding: 0 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .check-btn:hover { background-color: #0056b3; }
+
+        /* CONTROLS */
+        .controls-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 5px;
+            background: white;
+            padding: 5px 15px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 700px;
+        }
+
+        .ctrl-btn {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+        .btn-turn { background-color: #6c757d; }
+        .btn-undo { background-color: #ffc107; color: #333; }
+        .btn-reset { background-color: #dc3545; }
+        .info-text { font-size: 11px; color: #888; margin: 0 5px; text-align: center; }
+
+        /* POPUPS */
+        .notification {
+            display: none;
+            position: fixed;
+            top: 50%; left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(220, 53, 69, 0.95);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 10px;
+            font-size: 24px;
+            font-weight: bold;
+            z-index: 200;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        .setup-modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 300;
+            justify-content: center;
+            align-items: center;
+        }
+        .setup-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        .setup-btn {
+            padding: 15px 30px;
+            font-size: 20px;
+            margin: 10px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            color: white;
+            transition: transform 0.2s;
+        }
+        .setup-btn:hover { transform: scale(1.05); }
+        .btn-2teams { background-color: #007bff; }
+        .btn-3teams { background-color: #28a745; }
+        .btn-cancel { background-color: #6c757d; font-size: 16px; padding: 10px 20px; }
+
+        /* GRIDS */
+        .menu-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr); 
+            gap: 10px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-bottom: 20px;
+        }
+
+        .game-container {
+            display: none;
+            grid-template-columns: 1fr 1fr; 
+            gap: 6px;
+            max-width: 750px; 
+            margin: 0 auto;
+            padding-bottom: 20px;
+        }
+
+        button.tile-btn {
+            width: 100%;
+            padding: 2px 5px;
+            min-height: 55px; 
+            font-size: 22px; 
+            font-weight: 900; 
+            line-height: 1.1; 
+            color: #0056b3;
+            background-color: white;
+            border: 2px solid #0056b3;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            white-space: pre-line;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        button.tile-btn:hover { background-color: #f0f7ff; transform: translateY(-1px); }
+        
+        button.menu-revealed {
+            background-color: #ffc107;
+            color: #333;
+            border-color: #ffc107;
+            font-size: 16px; 
+            min-height: 50px; 
+        }
+
+        button.game-active {
+            background-color: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+
+        .back-btn {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            padding: 8px 16px;
+            font-size: 14px;
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            z-index: 100;
+            cursor: pointer;
+            opacity: 0.8;
+        }
+        .back-btn:hover { opacity: 1; }
+
+        /* ================= EFFECTS CSS ================= */
+        #effects-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .effect-text {
+            font-size: 150px;
+            font-weight: 900;
+            color: #ffc107;
+            text-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards, fadeOut 0.5s ease-in 2.5s forwards;
+            text-align: center;
+            line-height: 1.2;
+        }
+        
+        .effect-wow {
+            color: #ff4081;
+            font-size: 120px;
+        }
+
+        .flying-number {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(1);
+            font-size: 200px; 
+            font-weight: 900;
+            color: #28a745; 
+            background: white;
+            padding: 25px;
+            border-radius: 30px;
+            border: none; 
+            z-index: 10001;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.5); 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1); 
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        .shake-screen {
+            animation: shakeHard 0.5s infinite;
+        }
+
+        @keyframes shakeHard {
+            0% { transform: translate(1px, 1px) rotate(0deg); }
+            10% { transform: translate(-1px, -2px) rotate(-1deg); }
+            20% { transform: translate(-3px, 0px) rotate(1deg); }
+            30% { transform: translate(3px, 2px) rotate(0deg); }
+            40% { transform: translate(1px, -1px) rotate(1deg); }
+            50% { transform: translate(-1px, 2px) rotate(-1deg); }
+            60% { transform: translate(-3px, 1px) rotate(0deg); }
+            70% { transform: translate(3px, 1px) rotate(-1deg); }
+            80% { transform: translate(-1px, -1px) rotate(1deg); }
+            90% { transform: translate(1px, 2px) rotate(0deg); }
+            100% { transform: translate(1px, -2px) rotate(-1deg); }
+        }
+
+        .flash-bang {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: white;
+            opacity: 0;
+            z-index: 10000;
+            pointer-events: none;
+            animation: flashAnim 0.5s ease-out;
+        }
+
+        @keyframes flashAnim {
+            0% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            animation: explode 1s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+        }
+
+        @media (max-width: 1024px) {
+            .menu-container { grid-template-columns: repeat(3, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .menu-container { grid-template-columns: repeat(2, 1fr); }
+            .controls-bar { flex-direction: column; }
+            .scoreboard { flex-direction: column; }
+            .team-box { width: 95%; }
+            button.tile-btn { font-size: 18px; min-height: 50px; } 
+            h2 { font-size: 18px; }
+            .effect-text { font-size: 80px; }
+            .flying-number { font-size: 120px; padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <button id="backButton" class="back-btn" onclick="goBackToMenu()">⬅️ Մենյու</button>
+    <div id="notification" class="notification">Չկա 20-յակում</div>
+    
+    <div id="effects-overlay"></div>
+    
+    <div id="setupModal" class="setup-modal">
+        <div class="setup-content">
+            <h3>Ընտրեք թիմերի քանակը</h3>
+            <button class="setup-btn btn-2teams" onclick="confirmTeamCount(2)">2 Թիմ</button>
+            <button class="setup-btn btn-3teams" onclick="confirmTeamCount(3)">3 Թիմ</button>
+            <br><br>
+            <button class="setup-btn btn-cancel" onclick="closeSetup()">Չեղարկել</button>
+        </div>
+    </div>
+
+    <h2 id="main-title">ԽԱՂԱՑԱՆԿ (24 Թեմա)</h2>
+
+    <div id="gameHeader" class="game-header-area">
+        <div class="scoreboard">
+            <div id="teamBox1" class="team-box active-turn">
+                <div class="team-header">
+                    <input type="text" id="name1" class="team-name-input" value="Թիմ 1">
+                    <div id="score1" class="team-score">0</div>
+                </div>
+                <div class="answer-area">
+                    <input type="text" id="input1" class="answer-input" placeholder="Պատասխան..." onkeypress="handleEnter(event, 1)">
+                    <button class="check-btn" onclick="checkAnswer(1)">OK</button>
+                </div>
+            </div>
+
+            <div id="teamBox2" class="team-box">
+                <div class="team-header">
+                    <input type="text" id="name2" class="team-name-input" value="Թիմ 2">
+                    <div id="score2" class="team-score">0</div>
+                </div>
+                <div class="answer-area">
+                    <input type="text" id="input2" class="answer-input" placeholder="Պատասխան..." onkeypress="handleEnter(event, 2)">
+                    <button class="check-btn" onclick="checkAnswer(2)">OK</button>
+                </div>
+            </div>
+
+            <div id="teamBox3" class="team-box" style="display: none;">
+                <div class="team-header">
+                    <input type="text" id="name3" class="team-name-input" value="Թիմ 3">
+                    <div id="score3" class="team-score">0</div>
+                </div>
+                <div class="answer-area">
+                    <input type="text" id="input3" class="answer-input" placeholder="Պատասխան..." onkeypress="handleEnter(event, 3)">
+                    <button class="check-btn" onclick="checkAnswer(3)">OK</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls-bar">
+            <button class="ctrl-btn btn-turn" onclick="manualSwitchTurn()">⇄ Փոխել հերթը</button>
+            <button class="ctrl-btn btn-undo" onclick="undoLastAction()">↩️ Հետ քայլ</button>
+            <div class="info-text">1-ին = 1 միավոր<br>20-րդ = 20 միավոր</div>
+            <button class="ctrl-btn btn-reset" onclick="resetScores()">⚠️ Զրոյացնել</button>
+        </div>
+    </div>
+
+    <div id="menuArea" class="menu-container"></div>
+    <div id="gameArea" class="game-container"></div>
+
+    <script>
+        // ============================================================
+        // ՏՎՅԱԼՆԵՐ - 24 ԹԵՄԱ
+        // ============================================================
+        const allData = [
+            // 1
+            { title: "Կինոնկարներում ամենաշատ խաղացված դերերը/կերպարները", list: ["Սանտա Կլաուս", "Շեռլոկ Հոլմս", "Դրակուլա", "Հիսուս Քրիստոս", "Նապոլեոն Բոնապարտ", "Ադոլֆ Հիտլեր", "Բեթմեն", "Ֆրանկենշտեյնի հրեշ", "Ջեյմս Բոնդ", "Սուպերմեն", "Համլետ", "Տարզան", "Աբրահամ Լինկոլն", "Զորո", "Ջոկեր", "Ռոբին Հուդ", "Էլվիս Փրեսլի", "Մերիլին Մոնրո", "Մոխրոտիկը", "Սարդ-մարդը"] },
+            // 2
+            { title: "Հայաստանի ամենախոշոր գետերը (ըստ երկարության)", list: ["Ախուրյան", "Արաքս", "Որոտան", "Հրազդան", "Դեբեդ", "Աղստև", "Արփա", "Քասախ", "Ողջի", "Փամբակ", "Ձորագետ", "Գետիկ", "Վեդի", "Ազատ", "Արգիճի", "Մարտունի", "Մասրիկ", "Գավառագետ", "Մեծամոր", "Տաշիր"] },
+            // 3
+            { title: "Երկրների դրոշների վրա հանդիպող հիմնական և հազվադեպ գույները", list: ["Կարմիր (բոլոր երանգները)", "Սպիտակ", "Կապույտ (բոլոր երանգները)", "Կանաչ", "Դեղին", "Սև", "Ոսկեգույն (Gold)", "Նարնջագույն", "Շագանակագույն (Brown)", "Մոխրագույն", "Մանուշակագույն", "Արծաթագույն", "Ծիրանագույն", "Զաֆրանագույն (Saffron)", "Պղնձագույն (Copper)", "Վարդագույն (Pink)", "Մաշկագույն (Skin)", "Ձիթապտղի (Olive)", "Բեժ (Beige)", "Սերուցքային (Cream)"] },
+            // 4
+            { title: "Ամենաթանկ ազգային արժույթները", list: ["Քուվեյթյան դինար", "Բահրեյնյան դինար", "Օմանյան ռիալ", "Հորդանանյան դինար", "Բրիտանական ֆունտ", "Ջիբրալթարի ֆունտ", "Կայմանյան կղզիների դոլար", "Շվեյցարական ֆրանկ", "Եվրո", "ԱՄՆ դոլար", "Կանադական դոլար", "Սինգապուրյան դոլար", "Բրունեյի դոլար", "Ավստրալիական դոլար", "Նորզելանդական դոլար", "Ադրբեջանական մանաթ", "Լիբիական դինար", "Բուլղարական լև", "Վրացական լարի", "Կատարի ռիալ"] },
+            // 5
+            { title: "Աշխարհում ամենատարածված շների ցեղատեսակները", list: ["Գերմանական հովվաշուն (Օվչարկա)", "Լաբրադոր ռետրիվեր", "Ոսկեգույն ռետրիվեր (Գոլդեն)", "Ֆրանսիական բուլդոգ", "Պուդել", "Բիգլ", "Ռոտվեյլեր", "Հասկի (Սիբիրյան)", "Գամփռ", "Դոբերման", "Չիխուախուա", "Պոմերանյան շպից", "Բոքսյոր", "Տաքսա", "Յորքշիրյան տերիեր", "Դալմատին", "Կովկասյան հովվաշուն", "Պիտբուլ", "Մոպս", "Չաու-չաու"] },
+            // 6
+            { title: "Ամենաշատ երկնաքերեր ունեցող քաղաքները (150մ+)", list: ["Հոնկոնգ", "Շենժեն", "Նյու Յորք", "Դուբայ", "Շանհայ", "Գուանչժոու", "Տոկիո", "Կուալա Լումպուր", "Չիկագո", "Վուհան", "Տյանցզին", "Սեուլ", "Մումբայ", "Պեկին", "Տորոնտո", "Ջակարտա", "Սինգապուր", "Մելբուռն", "Սիդնեյ", "Մանհեթեն"] },
+            // 7
+            { title: "Աշխարհի ամենաթանկ քաղաքները ապրելու համար", list: ["Սինգապուր", "Ցյուրիխ", "Ժնև", "Նյու Յորք", "Հոնկոնգ", "Լոս Անջելես", "Փարիզ", "Կոպենհագեն", "Թել Ավիվ", "Սան Ֆրանցիսկո", "Սիդնեյ", "Օսլո", "Տոկիո", "Սեուլ", "Լոնդոն", "Մելբուռն", "Վիեննա", "Բեռլին", "Հելսինկի", "Ամստերդամ"] },
+            // 8
+            { title: "ՀՀ ամենաբարձրադիր քաղաքները (ծովի մակարդակից բարձրություն)", list: ["Ջերմուկ\n(~2080 մ)", "Գավառ\n(~1950 մ)", "Վարդենիս\n(~1943 մ)", "Մարտունի\n(~1930 մ)", "Մարալիկ\n(~1920 մ)", "Սևան\n(~1905 մ)", "Ապարան\n(~1880 մ)", "Ճամբարակ\n(~1860 մ)", "Արթիկ\n(~1850 մ)", "Ծաղկաձոր\n(~1840 մ)", "Քաջարան\n(~1800 մ)", "Հրազդան\n(~1700 մ)", "Չարենցավան\n(~1650 մ)", "Սիսիան\n(~1600 մ)", "Թալին\n(~1585 մ)", "Սպիտակ\n(~1550 մ)", "Գյումրի\n(~1550 մ)", "Տաշիր\n(~1500 մ)", "Աբովյան\n(~1450 մ)", "Ստեփանավան\n(~1400 մ)"] },
+            // 9
+            { title: "Աշխարհի ամենահայաշատ քաղաքները (ըստ հայ բնակչության թվի)", list: ["Երևան\n(~1,100,000)", "Լոս Անջելես\n(~350,000)", "Մոսկվա\n(~300,000)", "Սոչի\n(~130,000)", "Գյումրի\n(~110,000)", "Փարիզ\n(~100,000)", "Մարսել\n(~85,000)", "Կրասնոդար\n(~80,000)", "Դոնի Ռոստով\n(~75,000)", "Վանաձոր\n(~75,000)", "Թբիլիսի\n(~65,000)", "Բուենոս Այրես\n(~60,000)", "Բեյրութ\n(~55,000)", "Ստամբուլ\n(~50,000)", "Լիոն\n(~50,000)", "Վաղարշապատ\n(~46,000)", "Սանկտ Պետերբուրգ\n(~45,000)", "Աբովյան\n(~45,000)", "Թեհրան\n(~40,000)", "Հրազդան\n(~40,000)"] },
+            // 10
+            { title: "Աշխարհի ամենահայաշատ երկրները (ներառյալ Հայաստանը)", list: ["Հայաստան\n(~3,000,000)", "Ռուսաստան\n(~1,700,000)", "ԱՄՆ\n(~1,500,000)", "Ֆրանսիա\n(~650,000)", "Վրաստան\n(~160,000)", "Արգենտինա\n(~125,000)", "Ուկրաինա\n(~120,000)", "Լիբանան\n(~100,000)", "Իրան\n(~80,000)", "Կանադա\n(~70,000)", "Գերմանիա\n(~60,000)", "Թուրքիա\n(~60,000)", "Ավստրալիա\n(~50,000)", "Իսպանիա\n(~45,000)", "Բրազիլիա\n(~45,000)", "Սիրիա\n(~40,000)", "Հունաստան\n(~35,000)", "Բելգիա\n(~30,000)", "Ղազախստան\n(~25,000)", "Ուրուգվայ\n(~20,000)"] },
+            // 11
+            { title: "Աշխարհի առաջնություններում ամենաշատ գոլ խփած հավաքականները", list: ["Բրազիլիա", "Գերմանիա", "Արգենտինա", "Իտալիա", "Ֆրանսիա", "Իսպանիա", "Անգլիա", "Նիդերլանդներ", "Ուրուգվայ", "Շվեդիա", "Բելգիա", "Ռուսաստան (ԽՍՀՄ)", "Հարավսլավիա / Սերբիա", "Մեքսիկա", "Շվեյցարիա", "Հունգարիա", "Պորտուգալիա", "Լեհաստան", "Չիլի", "Ավստրիա"] },
+            // 12
+            { title: "Ամենաշատ ալկոհոլ օգտագործող երկրները (մեկ շնչի հաշվով)", list: ["Չեխիա\n(~14.3 լ)", "Լատվիա\n(~13.2 լ)", "Մոլդովա\n(~12.9 լ)", "Գերմանիա\n(~12.8 լ)", "Լիտվա\n(~12.8 լ)", "Իռլանդիա\n(~12.7 լ)", "Իսպանիա\n(~12.7 լ)", "Ուգանդա\n(~12.5 լ)", "Բուլղարիա\n(~12.5 լ)", "Լյուքսեմբուրգ\n(~12.4 լ)", "Ռումինիա\n(~12.3 լ)", "Ֆրանսիա\n(~12.3 լ)", "Պորտուգալիա\n(~12.1 լ)", "Սլովենիա\n(~12.1 լ)", "Լեհաստան\n(~11.7 լ)", "Ավստրիա\n(~11.6 լ)", "Սեյշելներ\n(~11.5 լ)", "Մեծ Բրիտանիա\n(~11.4 լ)", "Սլովակիա\n(~11.1 լ)", "Հունգարիա\n(~11.0 լ)"] },
+            // 13
+            { title: "Աշխարհի երկրներն ըստ ապրող ազգերի և էթնոսների քանակի", list: ["Հնդկաստան\n(~2,000+ էթնիկ խումբ)", "Ինդոնեզիա\n(~1,300+ էթնիկ խումբ)", "Պապուա Նոր Գվինեա\n(~850-1,000 ցեղախումբ)", "Նիգերիա\n(~300-500 էթնոս)", "Բրազիլիա\n(~305 բնիկ էթնոս)", "Կամերուն\n(~250 էթնոս)", "Կոնգոյի ԴՀ\n(~200-250 էթնոս)", "Չադ\n(~200 էթնոս)", "Ռուսաստան\n(~193 ազգություն)", "Ֆիլիպիններ\n(~175-180 էթնոս)", "Մյանմա (Բիրմա)\n(~135 էթնոս)", "Տանզանիա\n(~120-130 էթնոս)", "Եթովպիա\n(~85+ էթնոս)", "Կենտրոնաաֆրիկյան Հանրապետություն\n(~80+ էթնոս)", "Մեքսիկա\n(~68 բնիկ ժողովուրդ)", "Ուգանդա\n(~65 էթնոս)", "Կոտ դ'Իվուար\n(~60+ էթնոս)", "Չինաստան\n(~56 պաշտոնական ազգություն)", "Քենիա\n(~45-50 էթնոս)", "Բոլիվիա\n(~36 բնիկ ազգություն)"] },
+            // 14
+            { title: "Աշխարհի ամենաշատ ճակատամարտեր հաղթած երկրները", list: ["Ֆրանսիա\n(~1,115 հաղթանակ)", "Մեծ Բրիտանիա\n(~1,105 հաղթանակ)", "ԱՄՆ\n(~830-850 հաղթանակ)", "Ռուսաստան\n(~490-500 հաղթանակ)", "Գերմանիա (Պրուսիա)\n(~400+ հաղթանակ)", "Իսպանիա\n(~390+ հաղթանակ)", "Լեհաստան\n(~340+ հաղթանակ)", "Հռոմեական կայսրություն (Իտալիա)\n(~320+ հաղթանակ)", "Օսմանյան կայսրություն (Թուրքիա)\n(~250+ հաղթանակ)", "Ավստրիա (Հաբսբուրգներ)\n(~230+ հաղթանակ)", "Չինաստան\n(~200+ հաղթանակ)", "Ճապոնիա\n(~180+ հաղթանակ)", "Շվեդիա\n(~170+ հաղթանակ)", "Իրան (Պարսկաստան)\n(~160+ հաղթանակ)", "Մոնղոլիա\n(~150+ հաղթանակ)", "Պորտուգալիա\n(~140+ հաղթանակ)", "Նիդերլանդներ\n(~130+ հաղթանակ)", "Բյուզանդական կայսրություն\n(~120+ հաղթանակ)", "Հունգարիա\n(~115+ հաղթանակ)", "Հնդկաստան\n(~100+ հաղթանակ)"] },
+            // 15
+            { title: "Ամենաերկարը կառավարած հայոց արքաները", list: ["Արտավազդ Ա\n(~45 տարի / Արտաշեսյան)", "Հեթում Ա\n(44 տարի / Կիլիկիա)", "Տրդատ Գ Մեծ (Տրդատ Մեծ)\n(43 տարի / Արշակունի)", "Տիգրան Բ Մեծ (Տիգրան Մեծ)\n(40 տարի / Արտաշեսյան)", "Տրդատ Բ\n(35 տարի / Արշակունի)", "Գագիկ Ա\n(31 տարի / Բագրատունի)", "Երվանդ Գ\n(~31 տարի / Երվանդունի)", "Արտաշես Ա Բարեպաշտ\n(29 տարի / Արտաշեսյան)", "Վաղարշ Ա\n(27 տարի / Արշակունի)", "Վռամշապուհ\n(25 տարի / Արշակունի)", "Աշոտ Գ Ողորմած (Աշոտ Ողորմած)\n(24 տարի / Բագրատունի)", "Աբաս Ա\n(24 տարի / Բագրատունի)", "Սմբատ Ա\n(24 տարի / Բագրատունի)", "Տրդատ Ա\n(22 տարի / Արշակունի)", "Սանատրուկ\n(22 տարի / Արշակունի)", "Լևոն Բ Մեծագործ (Լևոն Ա արքա)\n(21 տարի որպես արքա / Կիլիկիա)", "Արտավազդ Բ\n(21 տարի / Արտաշեսյան)", "Լևոն Ե\n(21 տարի / Կիլիկիա)", "Հովհաննես-Սմբատ\n(21 տարի / Բագրատունի)", "Երվանդ Դ Վերջին\n(~20 տարի / Երվանդունի)"] },
+            // 16
+            { title: "Ամենատարածված հայկական ազգանունները", list: ["Գրիգորյան", "Հարությունյան", "Սարգսյան", "Հովհաննիսյան", "Խաչատրյան", "Պետրոսյան", "Վարդանյան", "Գևորգյան", "Կարապետյան", "Հակոբյան", "Ավետիսյան", "Մկրտչյան", "Մանուկյան", "Ստեփանյան", "Ղազարյան", "Սիմոնյան", "Աբրահամյան", "Մարտիրոսյան", "Հայրապետյան", "Սահակյան"] },
+            // 17
+            { title: "Ամենաշատ մզկիթներ ունեցող երկրները", list: ["Ինդոնեզիա (~800,000)", "Հնդկաստան (~300,000)", "Բանգլադեշ (~250,000)", "Պակիստան (~120,000)", "Եգիպտոս (~108,000)", "Սաուդյան Արաբիա (~98,000)", "Թուրքիա (~82,000)", "Իրան (~72,000)", "Մարոկկո (~51,000)", "Ալժիր (~40,000)", "Իրաք (~35,000)", "Աֆղանստան (~30,000)", "Սուդան (~20,000)", "Նիգերիա (~20,000)", "Եմեն (~15,000)", "Մալայզիա (~15,000)", "Սիրիա (~10,000)", "Ռուսաստան (~8,000)", "ԱՄՆ (~2,700)", "Ֆրանսիա (~2,500)"] },
+            // 18
+            { title: "Համացանցում ամենաշատ որոնված բառերը (Top Keywords)", list: ["YouTube", "Facebook", "WhatsApp", "Weather", "Translate", "Google", "Amazon", "Instagram", "News", "Gmail", "Maps", "Calculator", "NBA", "Twitter / X", "Netflix", "Cricbuzz", "Hotmail", "Wikipedia", "Roblox", "ChatGPT"] },
+            // 19
+            { title: "Աշխարհի ամենաերկար երկաթուղային ցանց ունեցող երկրները (ըստ ընդհանուր երկարության՝ կմ)", list: ["Չինաստան\n(~159,000 կմ)", "ԱՄՆ\n(~148,500 կմ)", "Ռուսաստան\n(~85,500 կմ)", "Հնդկաստան\n(~68,500 կմ)", "Կանադա\n(~49,400 կմ)", "Գերմանիա\n(~38,400 կմ)", "Արգենտինա\n(~36,900 կմ)", "Ավստրալիա\n(~33,300 կմ)", "Բրազիլիա\n(~29,800 կմ)", "Ֆրանսիա\n(~27,800 կմ)", "Ճապոնիա\n(~27,300 կմ)", "Մեքսիկա\n(~23,300 կմ)", "Հարավաֆրիկյան Հանրապետություն\n(~20,900 կմ)", "Ուկրաինա\n(~19,700 կմ)", "Լեհաստան\n(~19,400 կմ)", "Իրան\n(~16,900 կմ)", "Իտալիա\n(~16,800 կմ)", "Մեծ Բրիտանիա\n(~16,300 կմ)", "Ղազախստան\n(~16,000 կմ)", "Իսպանիա\n(~15,600 կմ)"] },
+            // 20
+            { title: "Աշխարհի ամենամեծ գործող բանակ ունեցող երկրները (ակտիվ զինծառայողների թվով)", list: ["Չինաստան\n(~2,035,000)", "Հնդկաստան\n(~1,455,550)", "ԱՄՆ\n(~1,328,000)", "Հյուսիսային Կորեա\n(~1,320,000)", "Ռուսաստան\n(~1,320,000)", "Ուկրաինա\n(~900,000)", "Պակիստան\n(~654,000)", "Իրան\n(~610,000)", "Հարավային Կորեա\n(~600,000)", "Վիետնամ\n(~600,000)", "Եգիպտոս\n(~440,000)", "Ինդոնեզիա\n(~400,000)", "Բրազիլիա\n(~360,000)", "Թաիլանդ\n(~360,000)", "Թուրքիա\n(~355,200)", "Կոլումբիա\n(~293,200)", "Շրի Լանկա\n(~255,000)", "Ճապոնիա\n(~247,150)", "Սաուդյան Արաբիա\n(~227,000)", "Ֆրանսիա\n(~200,000)"] },
+            // 21
+            { title: "Աշխարհի ամենամեծ նավթի պաշարներ ունեցող երկրները (հաստատված պաշարներով՝ միլիարդ բարել)", list: ["Վենեսուելա\n(303.2 մլրդ)", "Սաուդյան Արաբիա\n(267.2 մլրդ)", "Իրան\n(208.6 մլրդ)", "Կանադա\n(163.6 մլրդ)", "Իրաք\n(145.0 մլրդ)", "ԱՄԷ\n(113.0 մլրդ)", "Քուվեյթ\n(101.5 մլրդ)", "Ռուսաստան\n(80.0 մլրդ)", "ԱՄՆ\n(74.4 մլրդ)", "Լիբիա\n(48.4 մլրդ)", "Նիգերիա\n(37.0 մլրդ)", "Ղազախստան\n(30.0 մլրդ)", "Չինաստան\n(27.9 մլրդ)", "Կատար\n(25.2 մլրդ)", "Բրազիլիա\n(14.9 մլրդ)", "Ալժիր\n(12.2 մլրդ)", "Գայանա\n(11.0 մլրդ)", "Անգոլա\n(8.8 մլրդ)", "Էկվադոր\n(8.3 մլրդ)", "Նորվեգիա\n(8.1 մլրդ)"] },
+            // 22
+            { title: "Աշխարհի ամենաբարձր միջին ամսական աշխատավարձ ունեցող երկրները (մինչև հարկումը / Gross)", list: ["Շվեյցարիա\n($9,181)", "Լիխտենշտեյն\n($7,062)", "Դանիա\n($6,537)", "Իսլանդիա\n($6,339)", "ԱՄՆ\n($6,228)", "Լյուքսեմբուրգ\n($6,079)", "Նորվեգիա\n($5,604)", "Մոնակո\n($5,353)", "Գերմանիա\n($5,193)", "Ավստրալիա\n($5,189)", "Իռլանդիա\n($4,722)", "Սինգապուր\n($4,480)", "ԱՄԷ\n($4,357)", "Մեծ Բրիտանիա\n($4,235)", "Նիդերլանդներ\n($4,234)", "Ֆինլանդիա\n($4,234)", "Բելգիա\n($4,218)", "Ավստրիա\n($4,125)", "Կանադա\n($4,004)", "Քուվեյթ\n($3,909)"] },
+            // 23
+            { title: "Աշխարհի խոշորագույն տնտեսություններն ըստ անվանական ՀՆԱ-ի (ԱՄՀ / IMF 2026 թ. տվյալներ)", list: ["ԱՄՆ\n($32.64 տրլն)", "Չինաստան\n($21.55 տրլն)", "Գերմանիա\n($5.47 տրլն)", "Ճապոնիա\n($4.34 տրլն)", "Մեծ Բրիտանիա\n($4.27 տրլն)", "Հնդկաստան\n($4.06 տրլն)", "Ֆրանսիա\n($3.55 տրլն)", "Ռուսաստան\n($2.86 տրլն)", "Իտալիա\n($2.70 տրլն)", "Բրազիլիա\n($2.65 տրլն)", "Կանադա\n($2.49 տրլն)", "Հարավային Կորեա\n($2.25 տրլն)", "Մեքսիկա\n($2.18 տրլն)", "Ավստրալիա\n($2.11 տրլն)", "Իսպանիա\n($2.09 տրլն)", "Թուրքիա\n($1.82 տրլն)", "Ինդոնեզիա\n($1.48 տրլն)", "Նիդերլանդներ\n($1.42 տրլն)", "Սաուդյան Արաբիա\n($1.34 տրլն)", "Շվեյցարիա\n($1.14 տրլն)"] },
+            // 24
+            { title: "Աշխարհի ամենաշատ ոսկի արդյունահանող երկրները (Համաշխարհային ոսկու խորհրդի տվյալներ՝ տարեկան տոննաներով)", list: ["Չինաստան\n(~384.3 տ)", "Ռուսաստան\n(~345.0 տ)", "Ավստրալիա\n(~293.2 տ)", "Կանադա\n(~213.3 տ)", "Պերու\n(~208.9 տ)", "Գանա\n(~187.3 տ)", "ԱՄՆ\n(~157.0 տ)", "Ուզբեկստան\n(~125.4 տ)", "Մեքսիկա\n(~113.5 տ)", "Ինդոնեզիա\n(~104.2 տ)", "Հարավաֆրիկյան Հանրապետություն\n(~98.7 տ)", "Բուրկինա Ֆասո\n(~94.0 տ)", "Բրազիլիա\n(~87.4 տ)", "Մալի\n(~82.9 տ)", "Ղազախստան\n(~82.4 տ)", "Սուդան\n(~74.6 տ)", "Գվինեա\n(~69.3 տ)", "Կոլումբիա\n(~68.7 տ)", "Զիմբաբվե\n(~62.4 տ)", "Կոտ դ'Իվուար\n(~59.2 տ)"] }
+        ];
+
+        let menuState = new Array(allData.length).fill(0);
+        let gameStates = Array.from({ length: allData.length }, () => new Array(20).fill(false));
+
+        let scoreTeam1 = 0;
+        let scoreTeam2 = 0;
+        let scoreTeam3 = 0;
+        let activeTurn = 1; 
+        let teamCount = 2;
+
+        let historyStack = [];
+
+        // DOM Elements
+        const menuArea = document.getElementById("menuArea");
+        const gameArea = document.getElementById("gameArea");
+        const mainTitle = document.getElementById("main-title");
+        const backButton = document.getElementById("backButton");
+        const gameHeader = document.getElementById("gameHeader");
+        const effectsOverlay = document.getElementById("effects-overlay");
+        
+        const scoreDisplay1 = document.getElementById("score1");
+        const scoreDisplay2 = document.getElementById("score2");
+        const scoreDisplay3 = document.getElementById("score3");
+        
+        const box1 = document.getElementById("teamBox1");
+        const box2 = document.getElementById("teamBox2");
+        const box3 = document.getElementById("teamBox3");
+        
+        const notification = document.getElementById("notification");
+        const setupModal = document.getElementById("setupModal");
+
+        let currentGameIndex = -1;
+
+        // ----------------------------------------------------
+        // 1. SETUP LOGIC
+        // ----------------------------------------------------
+        function startSetup(index) {
+            currentGameIndex = index;
+            setupModal.style.display = "flex";
+        }
+
+        function closeSetup() {
+            setupModal.style.display = "none";
+        }
+
+        function confirmTeamCount(count) {
+            teamCount = count;
+            closeSetup();
+            
+            if (teamCount === 3) {
+                box3.style.display = "flex";
+            } else {
+                box3.style.display = "none";
+            }
+            
+            startGame();
+        }
+
+        // ----------------------------------------------------
+        // 2. STATE MANAGEMENT (UNDO)
+        // ----------------------------------------------------
+        function saveState() {
+            historyStack.push({
+                s1: scoreTeam1,
+                s2: scoreTeam2,
+                s3: scoreTeam3,
+                turn: activeTurn,
+                currentGameState: [...gameStates[currentGameIndex]] 
+            });
+        }
+
+        function undoLastAction() {
+            if (historyStack.length === 0) {
+                alert("Հետ գնալու քայլ չկա։");
+                return;
+            }
+
+            let lastState = historyStack.pop();
+            
+            scoreTeam1 = lastState.s1;
+            scoreTeam2 = lastState.s2;
+            scoreTeam3 = lastState.s3;
+            activeTurn = lastState.turn;
+            gameStates[currentGameIndex] = lastState.currentGameState;
+
+            scoreDisplay1.innerText = scoreTeam1;
+            scoreDisplay2.innerText = scoreTeam2;
+            scoreDisplay3.innerText = scoreTeam3;
+            
+            updateTurnUI();
+            refreshGridUI(currentGameIndex);
+        }
+
+        function refreshGridUI(index) {
+            const currentData = allData[index];
+            for(let i = 0; i < 20; i++) {
+                let btn = document.getElementById(`tile-${i}`);
+                if (gameStates[index][i]) {
+                    btn.innerText = `${i + 1}. ${currentData.list[i]}`;
+                    btn.classList.add("game-active");
+                } else {
+                    let placeText = `Հորիզոնական ${i+1}`;
+                    if (currentData.hints && currentData.hints[i]) {
+                        placeText = `${i + 1}. ${currentData.hints[i]}`;
+                    }
+                    btn.innerText = placeText;
+                    btn.classList.remove("game-active");
+                }
+            }
+        }
+
+        // ----------------------------------------------------
+        // 3. GAME LOGIC
+        // ----------------------------------------------------
+        function manualSwitchTurn() {
+            saveState();
+            switchTurn();
+        }
+
+        function switchTurn() {
+            activeTurn++;
+            if (activeTurn > teamCount) {
+                activeTurn = 1;
+            }
+            updateTurnUI();
+            
+            document.getElementById("input1").value = "";
+            document.getElementById("input2").value = "";
+            document.getElementById("input3").value = "";
+        }
+
+        function updateTurnUI() {
+            box1.classList.remove("active-turn");
+            box2.classList.remove("active-turn");
+            box3.classList.remove("active-turn");
+
+            if (activeTurn === 1) box1.classList.add("active-turn");
+            else if (activeTurn === 2) box2.classList.add("active-turn");
+            else if (activeTurn === 3) box3.classList.add("active-turn");
+        }
+
+        function updateScore(points) {
+            if (activeTurn === 1) {
+                scoreTeam1 += points;
+                scoreDisplay1.innerText = scoreTeam1;
+            } else if (activeTurn === 2) {
+                scoreTeam2 += points;
+                scoreDisplay2.innerText = scoreTeam2;
+            } else if (activeTurn === 3) {
+                scoreTeam3 += points;
+                scoreDisplay3.innerText = scoreTeam3;
+            }
+        }
+
+        function resetScores() {
+            if (confirm("Զրոյացնե՞լ հաշիվը: ⚠️")) {
+                saveState();
+                scoreTeam1 = 0;
+                scoreTeam2 = 0;
+                scoreTeam3 = 0;
+                scoreDisplay1.innerText = 0;
+                scoreDisplay2.innerText = 0;
+                scoreDisplay3.innerText = 0;
+            }
+        }
+
+        // ----------------------------------------------------
+        // 4. EFFECTS LOGIC
+        // ----------------------------------------------------
+        function showTextEffect(text, isWow = false) {
+            const el = document.createElement("div");
+            el.className = "effect-text";
+            if(isWow) el.classList.add("effect-wow");
+            el.innerText = text;
+            effectsOverlay.style.display = "flex";
+            effectsOverlay.innerHTML = "";
+            effectsOverlay.appendChild(el);
+            
+            setTimeout(() => {
+                effectsOverlay.innerHTML = "";
+                effectsOverlay.style.display = "none";
+            }, 3000);
+        }
+
+        function runDiscoEffect(callback) {
+            document.body.classList.add("shake-screen");
+            
+            const tiles = document.querySelectorAll(".tile-btn");
+            let interval = setInterval(() => {
+                tiles.forEach(tile => {
+                    const r = Math.floor(Math.random() * 255);
+                    const g = Math.floor(Math.random() * 255);
+                    const b = Math.floor(Math.random() * 255);
+                    tile.style.backgroundColor = `rgb(${r},${g},${b})`;
+                    tile.style.color = "#fff";
+                });
+            }, 100);
+
+            setTimeout(() => {
+                clearInterval(interval);
+                document.body.classList.remove("shake-screen");
+                
+                tiles.forEach(tile => {
+                    tile.style.backgroundColor = "";
+                    tile.style.color = "";
+                });
+                refreshGridUI(currentGameIndex); 
+
+                const flash = document.createElement("div");
+                flash.className = "flash-bang";
+                document.body.appendChild(flash);
+                setTimeout(() => flash.remove(), 500);
+
+                callback();
+            }, 2400);
+        }
+
+        function runFireworks() {
+            effectsOverlay.style.display = "flex";
+            effectsOverlay.innerHTML = "";
+            
+            const wowText = document.createElement("div");
+            wowText.className = "effect-text effect-wow";
+            wowText.innerText = "WOW!!!";
+            effectsOverlay.appendChild(wowText);
+
+            for (let i = 0; i < 50; i++) {
+                const p = document.createElement("div");
+                p.className = "particle";
+                p.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                p.style.left = "50%";
+                p.style.top = "50%";
+                
+                const angle = Math.random() * Math.PI * 2;
+                const distance = 200 + Math.random() * 300;
+                const x = Math.cos(angle) * distance + "px";
+                const y = Math.sin(angle) * distance + "px";
+                
+                p.style.setProperty('--x', x);
+                p.style.setProperty('--y', y);
+                
+                effectsOverlay.appendChild(p);
+            }
+
+            setTimeout(() => {
+                effectsOverlay.innerHTML = "";
+                effectsOverlay.style.display = "none";
+            }, 3000);
+        }
+
+        function animateFlyingNumber(index, onComplete) {
+            const targetBtn = document.getElementById(`tile-${index}`);
+            const rect = targetBtn.getBoundingClientRect();
+            const numberToShow = index + 1;
+
+            const flyer = document.createElement('div');
+            flyer.className = 'flying-number';
+            flyer.innerText = numberToShow;
+            document.body.appendChild(flyer);
+
+            setTimeout(() => {
+                const centerX = window.innerWidth / 2;
+                const centerY = window.innerHeight / 2;
+                const targetX = rect.left + rect.width / 2;
+                const targetY = rect.top + rect.height / 2;
+                const moveX = targetX - centerX;
+                const moveY = targetY - centerY;
+
+                flyer.style.transition = 'all 0.8s ease-in-out';
+                flyer.style.transform = `translate(calc(-50% + ${moveX}px), calc(-50% + ${moveY}px)) scale(0.2)`;
+                flyer.style.opacity = '0.7';
+
+                setTimeout(() => {
+                    flyer.remove();
+                    onComplete();
+                }, 800);
+
+            }, 800); 
+        }
+
+        function triggerRevealLogic(index) {
+            if (index === 18 || index === 19) {
+                runDiscoEffect(() => {
+                    animateFlyingNumber(index, () => {
+                        finalizeReveal(index);
+                    });
+                });
+                return;
+            } 
+            else if (index === 16 || index === 17) {
+                runFireworks();
+                setTimeout(() => {
+                     animateFlyingNumber(index, () => finalizeReveal(index));
+                }, 1500);
+                return;
+            } 
+            else if (index === 14 || index === 15) {
+                showTextEffect("Perfect!");
+                setTimeout(() => {
+                     animateFlyingNumber(index, () => finalizeReveal(index));
+                }, 1500);
+                return;
+            }
+            else if (index === 12 || index === 13) {
+                showTextEffect("👍");
+                setTimeout(() => {
+                     animateFlyingNumber(index, () => finalizeReveal(index));
+                }, 1500);
+                return;
+            }
+            else if (index === 10 || index === 11) {
+                showTextEffect("👏");
+                setTimeout(() => {
+                     animateFlyingNumber(index, () => finalizeReveal(index));
+                }, 1500);
+                return;
+            }
+
+            animateFlyingNumber(index, () => finalizeReveal(index));
+        }
+
+        function finalizeReveal(index) {
+            let pointValue = index + 1;
+            let btn = document.getElementById(`tile-${index}`);
+            let answerText = allData[currentGameIndex].list[index];
+
+            btn.innerText = `${index + 1}. ${answerText}`;
+            btn.classList.add("game-active");
+            gameStates[currentGameIndex][index] = true;
+
+            updateScore(pointValue);
+            setTimeout(switchTurn, 1000); 
+        }
+
+        // ----------------------------------------------------
+        // 5. MENU
+        // ----------------------------------------------------
+        function renderMenu() {
+            menuArea.innerHTML = "";
+            mainTitle.innerText = `ԽԱՂԱՑԱՆԿ (${allData.length} Թեմա)`;
+            menuArea.style.display = "grid";
+            gameArea.style.display = "none";
+            backButton.style.display = "none";
+            gameHeader.style.display = "none";
+            effectsOverlay.style.display = "none";
+            historyStack = [];
+
+            allData.forEach((item, index) => {
+                let btn = document.createElement("button");
+                btn.className = "tile-btn";
+                
+                if (menuState[index] === 0) {
+                    btn.innerText = `${index + 1}`;
+                } else {
+                    btn.innerText = `${index + 1}. ${item.title}`;
+                    btn.classList.add("menu-revealed");
+                }
+
+                btn.onclick = () => {
+                    if (menuState[index] === 0) {
+                        menuState[index] = 1;
+                        renderMenu();
+                    } else {
+                        startSetup(index);
+                    }
+                };
+
+                btn.oncontextmenu = (e) => {
+                    e.preventDefault();
+                    if (menuState[index] === 1) {
+                        menuState[index] = 0;
+                        renderMenu();
+                    }
+                };
+                
+                menuArea.appendChild(btn);
+            });
+        }
+
+        // ----------------------------------------------------
+        // 6. START GAME
+        // ----------------------------------------------------
+        function startGame() {
+            menuArea.style.display = "none";
+            gameArea.style.display = "grid";
+            backButton.style.display = "block";
+            gameHeader.style.display = "flex";
+            
+            historyStack = [];
+            scoreTeam1 = 0; scoreTeam2 = 0; scoreTeam3 = 0;
+            scoreDisplay1.innerText = 0; scoreDisplay2.innerText = 0; scoreDisplay3.innerText = 0;
+            activeTurn = 1;
+            updateTurnUI();
+            
+            document.getElementById("input1").value = "";
+            document.getElementById("input2").value = "";
+            document.getElementById("input3").value = "";
+
+            const currentData = allData[currentGameIndex];
+            mainTitle.innerText = currentData.title;
+
+            gameArea.innerHTML = "";
+
+            for(let i = 0; i < 20; i++) {
+                let btn = document.createElement("button");
+                btn.className = "tile-btn";
+                btn.id = `tile-${i}`;
+                
+                let placeText = `Հորիզոնական ${i+1}`;
+                if (currentData.hints && currentData.hints[i]) {
+                    placeText = `${i + 1}. ${currentData.hints[i]}`;
+                }
+                let answerText = currentData.list[i];
+
+                if (gameStates[currentGameIndex][i] === true) {
+                    btn.innerText = `${i + 1}. ${answerText}`;
+                    btn.classList.add("game-active");
+                } else {
+                    btn.innerText = placeText;
+                }
+                
+                btn.onclick = function() {
+                    let pointValue = i + 1;
+                    
+                    if (this.classList.contains("game-active")) {
+                        if(confirm(`Փակե՞լ վանդակը և հանել ${pointValue} միավոր ակտիվ թիմից։`)) {
+                            saveState();
+                            updateScore(-pointValue);
+                            
+                            let resetText = `Հորիզոնական ${i+1}`;
+                            if (currentData.hints && currentData.hints[i]) {
+                                resetText = `${i + 1}. ${currentData.hints[i]}`;
+                            }
+                            this.innerText = resetText;
+                            
+                            this.classList.remove("game-active");
+                            gameStates[currentGameIndex][i] = false;
+                        }
+                    } else {
+                        saveState();
+                        triggerRevealLogic(i);
+                    }
+                };
+                
+                gameArea.appendChild(btn);
+            }
+        }
+
+        // ----------------------------------------------------
+        // 7. CHECKING LOGIC
+        // ----------------------------------------------------
+        function handleEnter(event, teamId) {
+            if(event.key === 'Enter') {
+                checkAnswer(teamId);
+            }
+        }
+
+        function cleanString(str) {
+            return str.replace(/\(.*\)/g, "").replace(/\n/g, " ").replace(/[^\p{L}\p{N}\s]/gu, "").trim().toLowerCase();
+        }
+
+        function checkAnswer(teamId) {
+            if (teamId !== activeTurn) {
+                alert("Հիմա մյուս թիմի հերթն է։");
+                return;
+            }
+
+            let inputId = `input${teamId}`;
+            let rawInput = document.getElementById(inputId).value;
+            let userAnswer = cleanString(rawInput);
+            
+            if(userAnswer.length < 2) return; 
+
+            saveState();
+
+            let currentList = allData[currentGameIndex].list;
+            let foundIndex = -1;
+
+            for(let i=0; i<20; i++) {
+                if(gameStates[currentGameIndex][i]) continue;
+
+                let correctAnswer = currentList[i];
+                let correctParts = correctAnswer.toLowerCase().split(/[\n,()/]+/).map(s => s.trim()).filter(s => s.length > 0);
+
+                for(let part of correctParts) {
+                    if (part === userAnswer || (userAnswer.length > 3 && part.includes(userAnswer))) {
+                        foundIndex = i;
+                        break;
+                    }
+                }
+                if(foundIndex !== -1) break;
+            }
+
+            if (foundIndex !== -1) {
+                triggerRevealLogic(foundIndex);
+            } else {
+                showNotification();
+                setTimeout(switchTurn, 1500);
+            }
+        }
+
+        function showNotification() {
+            notification.style.display = "block";
+            setTimeout(() => {
+                notification.style.display = "none";
+            }, 1500);
+        }
+
+        function goBackToMenu() {
+            renderMenu();
+        }
+
+        renderMenu();
+
+    </script>
+</body>
+</html>
