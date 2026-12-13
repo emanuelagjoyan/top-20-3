@@ -76,8 +76,9 @@
             border: none;
             background: transparent;
             border-bottom: 1px solid #ccc;
-            width: 55%;
+            width: 65%;
             outline: none;
+            color: #222;
         }
 
         .team-score {
@@ -266,7 +267,7 @@
             padding: 20px 24px;
             border-radius: 16px;
             box-shadow: 0 8px 30px rgba(0,0,0,0.45);
-            max-width: 900px;
+            max-width: 920px;
             width: 96%;
             max-height: 90vh;
             overflow-y: auto;
@@ -274,7 +275,7 @@
         }
         #summaryCaptureArea {
             background: #ffffff;
-            padding: 16px;
+            padding: 18px;
             border-radius: 12px;
         }
         .summary-content h3 {
@@ -283,10 +284,10 @@
             color: #222;
         }
         .summary-topic-box {
-            background: linear-gradient(135deg, #e8f4fd, #f3e5f5);
-            border: 1px solid #cfe2ff;
+            background: #eef5ff;
+            border: 2px solid #b6d4fe;
             color: #1a237e;
-            font-size: 16px;
+            font-size: 17px;
             font-weight: 800;
             padding: 10px 14px;
             border-radius: 10px;
@@ -345,6 +346,68 @@
             margin-top: 12px;
         }
 
+        /* SCREENSHOT PREVIEW & SHORT LINK MODAL */
+        .share-modal-content {
+            background: white;
+            padding: 20px 24px;
+            border-radius: 16px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.5);
+            max-width: 780px;
+            width: 95%;
+            max-height: 92vh;
+            overflow-y: auto;
+            text-align: center;
+        }
+        .share-preview-img {
+            max-width: 100%;
+            max-height: 46vh;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            margin: 10px 0 14px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+        .short-link-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 10px 12px;
+            border-radius: 10px;
+            margin: 10px auto;
+            max-width: 580px;
+        }
+        .short-link-input {
+            flex: 1;
+            border: 1px solid #94a3b8;
+            background: #fff;
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #0f172a;
+            outline: none;
+            user-select: text;
+        }
+        .copy-link-btn {
+            background: #10b981;
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+        .copy-link-btn:hover { background: #059669; }
+        .link-status-text {
+            font-size: 13px;
+            color: #475569;
+            margin-top: 4px;
+        }
+
         /* GRIDS */
         .menu-container {
             display: grid;
@@ -371,7 +434,7 @@
             min-height: 55px; 
             font-size: 22px; 
             font-weight: 900; 
-            line-height: 1.1; 
+            line-height: 1.15; 
             color: #0056b3;
             background-color: white;
             border: 2px solid #0056b3;
@@ -400,18 +463,18 @@
             background-color: #28a745;
             color: white;
             border-color: #28a745;
-            padding-top: 18px;
+            padding-top: 20px;
         }
 
         button.game-active.doubled-tile {
-            background: linear-gradient(135deg, #ff8f00, #ef6c00);
+            background-color: #ef6c00;
             border-color: #e65100;
             box-shadow: 0 0 12px rgba(255, 143, 0, 0.6);
         }
 
         button.game-active.tripled-tile {
-            background: linear-gradient(135deg, #e53935, #8e0000);
-            border-color: #b71c1c;
+            background-color: #c62828;
+            border-color: #8e0000;
             box-shadow: 0 0 15px rgba(229, 57, 53, 0.75);
         }
 
@@ -427,14 +490,68 @@
             color: #fff;
             letter-spacing: 0.3px;
             box-shadow: 0 1px 3px rgba(0,0,0,0.3);
-            max-width: 55%;
+            max-width: 58%;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
         }
         .tile-team-tag.t1 { background-color: #0056b3; }
-        .tile-team-tag.t2 { background-color: #155724; }
+        .tile-team-tag.t2 { background-color: #145a32; }
         .tile-team-tag.t3 { background-color: #5a2d82; }
+
+        /* Հատուկ բարձր ընթեռնելիության ռեժիմ սքրինշոթի պահին */
+        .capture-hd-mode {
+            width: 1120px !important;
+            max-width: 1120px !important;
+            background-color: #ffffff !important;
+            padding: 22px 26px !important;
+            margin: 0 auto !important;
+        }
+        .capture-hd-mode h2 {
+            font-size: 28px !important;
+            color: #111 !important;
+            margin-bottom: 14px !important;
+        }
+        .capture-hd-mode .game-header-area {
+            max-width: 1060px !important;
+            margin-bottom: 14px !important;
+        }
+        .capture-hd-mode .team-box {
+            padding: 12px 16px !important;
+            border-width: 3px !important;
+            background: #f8f9fa !important;
+        }
+        .capture-hd-mode .team-name-display {
+            font-size: 22px !important;
+            font-weight: 900 !important;
+            color: #111 !important;
+        }
+        .capture-hd-mode .team-score {
+            font-size: 40px !important;
+            color: #000 !important;
+        }
+        .capture-hd-mode .game-container {
+            max-width: 1060px !important;
+            gap: 10px !important;
+        }
+        .capture-hd-mode button.tile-btn {
+            min-height: 76px !important;
+            font-size: 22px !important;
+            padding: 28px 12px 10px 12px !important;
+            line-height: 1.25 !important;
+        }
+        .capture-hd-mode button.tile-btn:not(.game-active) {
+            padding: 10px 12px !important;
+            font-size: 20px !important;
+        }
+        .capture-hd-mode .tile-team-tag {
+            font-size: 14px !important;
+            padding: 3px 10px !important;
+            top: 5px !important;
+            right: 7px !important;
+            max-width: 75% !important;
+            border: 1px solid rgba(255,255,255,0.7) !important;
+        }
 
         .back-btn {
             display: none;
@@ -662,9 +779,28 @@
                 <div id="summaryGrid" class="summary-grid"></div>
             </div>
             <div class="summary-actions">
-                <button class="setup-btn btn-download" onclick="downloadSummaryScreenshot()">📸 Պահպանել աղյուսակը (PNG)</button>
-                <button class="setup-btn btn-download-grid" onclick="downloadBoardScreenshot()">🖼️ Պահպանել բացված 20-յակը (PNG)</button>
+                <button class="setup-btn btn-download" onclick="captureAndShare('summary')">📸 Սքրինշոթ Աղյուսակ (Նկար / Հղում)</button>
+                <button class="setup-btn btn-download-grid" onclick="captureAndShare('board')">🖼️ Սքրինշոթ 20-յակ (Նկար / Հղում)</button>
                 <button class="setup-btn btn-cancel" onclick="closeSummaryModal()">Փակել</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Սքրինշոթի պահպանման և կարճ հղման պատուհան -->
+    <div id="shareModal" class="setup-modal" onclick="if(event.target===this) closeShareModal()">
+        <div class="share-modal-content">
+            <h3 id="shareModalTitle" style="margin: 0 0 6px 0; color: #1e293b;">📸 Պատրաստի Սքրինշոթ</h3>
+            <img id="sharePreviewImg" class="share-preview-img" alt="Screenshot Preview" />
+
+            <div class="short-link-box">
+                <input type="text" id="shortLinkInput" class="short-link-input" readonly placeholder="Կարճ հղումը պատրաստվում է...">
+                <button id="copyLinkBtn" class="copy-link-btn" onclick="copyShortLink()" disabled>📋 Պատճենել</button>
+            </div>
+            <div id="linkStatusText" class="link-status-text">⏳ Ստեղծվում է կարճ հղում նկարի համար...</div>
+
+            <div class="summary-actions">
+                <button class="setup-btn btn-download" onclick="downloadCurrentCapturedPng()">💾 Ներբեռնել նկարը (PNG)</button>
+                <button class="setup-btn btn-cancel" onclick="closeShareModal()">Փակել</button>
             </div>
         </div>
     </div>
@@ -678,6 +814,7 @@
                 <div id="teamBox1" class="team-box active-turn">
                     <div class="team-header">
                         <input type="text" id="name1" class="team-name-input" value="Թիմ 1" oninput="onTeamNameChange()">
+                        <span id="nameDisplay1" class="team-name-display" style="display:none;">Թիմ 1</span>
                         <div id="score1" class="team-score">0</div>
                     </div>
                     <div class="answer-area">
@@ -690,6 +827,7 @@
                 <div id="teamBox2" class="team-box">
                     <div class="team-header">
                         <input type="text" id="name2" class="team-name-input" value="Թիմ 2" oninput="onTeamNameChange()">
+                        <span id="nameDisplay2" class="team-name-display" style="display:none;">Թիմ 2</span>
                         <div id="score2" class="team-score">0</div>
                     </div>
                     <div class="answer-area">
@@ -702,6 +840,7 @@
                 <div id="teamBox3" class="team-box" style="display: none;">
                     <div class="team-header">
                         <input type="text" id="name3" class="team-name-input" value="Թիմ 3" oninput="onTeamNameChange()">
+                        <span id="nameDisplay3" class="team-name-display" style="display:none;">Թիմ 3</span>
                         <div id="score3" class="team-score">0</div>
                     </div>
                     <div class="answer-area">
@@ -716,7 +855,7 @@
                 <button class="ctrl-btn btn-undo" onclick="undoLastAction()">↩️ Հետ քայլ</button>
                 <button class="ctrl-btn btn-summary" onclick="openSummaryModal('progress')">📊 Արդյունքներ</button>
                 <button class="ctrl-btn btn-finish" onclick="finishGameEarly()">🏁 Ավարտել խաղը</button>
-                <button class="ctrl-btn btn-shot-board" onclick="downloadBoardScreenshot()">🖼️ Սքրինշոթ 20-յակ</button>
+                <button class="ctrl-btn btn-shot-board" onclick="captureAndShare('board')">🖼️ Սքրինշոթ 20-յակ</button>
                 <span id="modeBadge" class="mode-badge">Ռեժիմ՝ Սովորական</span>
                 <div class="info-text">1-ին = 1 միավոր | 20-րդ = 20 միավոր</div>
                 <button class="ctrl-btn btn-reset" onclick="resetScores()">⚠️ Զրոյացնել</button>
@@ -783,9 +922,7 @@
         ];
 
         let menuState = new Array(allData.length).fill(0);
-        // 0 = փակ, 1 = սովորական (x1), 2 = կրկնապատկված (x2), 3 = եռապատկված (x3)
         let gameStates = Array.from({ length: allData.length }, () => new Array(20).fill(0));
-        // 0 = բացված չէ, 1 = Թիմ 1, 2 = Թիմ 2, 3 = Թիմ 3
         let tileOwners = Array.from({ length: allData.length }, () => new Array(20).fill(0));
 
         let scoreTeam1 = 0;
@@ -793,13 +930,15 @@
         let scoreTeam3 = 0;
         let activeTurn = 1; 
         let teamCount = 2;
-        let gameMode = 'normal'; // 'normal', 'double', 'triple'
+        let gameMode = 'normal';
 
-        // Կողպում, որպեսզի մեկ հերթի ժամանակ թիմը 2 պատասխան չկարողանա տալ
         let isTurnProcessing = false;
         let turnTimeoutId = null;
-
         let historyStack = [];
+
+        // Վերջին արված սքրինշոթի տվյալներ
+        let lastCapturedDataUrl = "";
+        let lastCapturedFilename = "screenshot.png";
 
         // DOM Elements
         const menuArea = document.getElementById("menuArea");
@@ -821,6 +960,7 @@
         const notification = document.getElementById("notification");
         const setupModal = document.getElementById("setupModal");
         const summaryModal = document.getElementById("summaryModal");
+        const shareModal = document.getElementById("shareModal");
 
         let currentGameIndex = -1;
 
@@ -840,6 +980,10 @@
         }
 
         function onTeamNameChange() {
+            for (let t = 1; t <= 3; t++) {
+                const disp = document.getElementById(`nameDisplay${t}`);
+                if (disp) disp.innerText = getTeamName(t);
+            }
             if (currentGameIndex !== -1) {
                 refreshGridUI(currentGameIndex);
             }
@@ -1034,7 +1178,7 @@
         }
 
         // ----------------------------------------------------
-        // 4. FINISH EARLY, SUMMARY MODAL & SCREENSHOTS
+        // 4. FINISH EARLY, SUMMARY MODAL, SCREENSHOT & SHORT LINK
         // ----------------------------------------------------
         function finishGameEarly() {
             if (isTurnProcessing) return;
@@ -1106,49 +1250,191 @@
             summaryModal.style.display = "none";
         }
 
-        function triggerPngDownload(canvas, filename) {
+        function closeShareModal() {
+            shareModal.style.display = "none";
+        }
+
+        function downloadCurrentCapturedPng() {
+            if (!lastCapturedDataUrl) return;
             const link = document.createElement("a");
-            link.download = filename;
-            link.href = canvas.toDataURL("image/png");
+            link.download = lastCapturedFilename;
+            link.href = lastCapturedDataUrl;
             document.body.appendChild(link);
             link.click();
             link.remove();
         }
 
-        function downloadSummaryScreenshot() {
-            const target = document.getElementById("summaryCaptureArea");
-            if (typeof html2canvas === "undefined") {
-                alert("Նկարի պահպանման գործիքը դեռ բեռնվում է, փորձեք մի քանի վայրկյանից։");
-                return;
-            }
-            html2canvas(target, { backgroundColor: "#ffffff", scale: 2 }).then(canvas => {
-                triggerPngDownload(canvas, `Qsanak_${currentGameIndex + 1}_Ardyunqner.png`);
+        function copyShortLink() {
+            const inp = document.getElementById("shortLinkInput");
+            const btn = document.getElementById("copyLinkBtn");
+            if (!inp.value) return;
+
+            inp.select();
+            inp.setSelectionRange(0, 99999);
+            navigator.clipboard.writeText(inp.value).then(() => {
+                btn.innerText = "✅ Պատճենվեց";
+                setTimeout(() => { btn.innerText = "📋 Պատճենել"; }, 2000);
+            }).catch(() => {
+                document.execCommand("copy");
+                btn.innerText = "✅ Պատճենվեց";
+                setTimeout(() => { btn.innerText = "📋 Պատճենել"; }, 2000);
             });
         }
 
-        function downloadBoardScreenshot() {
+        async function uploadImageForShortLink(canvas) {
+            const linkInput = document.getElementById("shortLinkInput");
+            const copyBtn = document.getElementById("copyLinkBtn");
+            const statusEl = document.getElementById("linkStatusText");
+
+            linkInput.value = "";
+            copyBtn.disabled = true;
+            statusEl.innerText = "⏳ Ստեղծվում է կարճ հղում նկարի համար...";
+
+            const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+            if (!blob) {
+                statusEl.innerText = "⚠️ Չհաջողվեց ստեղծել նկարի ֆայլը, կարող եք ներբեռնել PNG-ն։";
+                return;
+            }
+
+            // 1. Փորձում ենք վերբեռնել tmpfiles.org (վերադարձնում է կարճ ուղիղ հղում)
+            try {
+                const formData = new FormData();
+                formData.append("file", blob, lastCapturedFilename);
+
+                const res = await fetch("https://tmpfiles.org/api/v1/upload", {
+                    method: "POST",
+                    body: formData
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.data && data.data.url) {
+                        const directUrl = data.data.url.replace("tmpfiles.org/", "tmpfiles.org/dl/");
+                        linkInput.value = directUrl;
+                        copyBtn.disabled = false;
+                        statusEl.innerText = "✅ Կարճ հղումը պատրաստ է․ պատճենեք և տեղադրեք ցանկացած տեղ։";
+                        return;
+                    }
+                }
+            } catch (e) {
+                console.warn("tmpfiles upload failed, trying fallback...", e);
+            }
+
+            // 2. Երկրորդական տարբերակ՝ 0x0.st
+            try {
+                const formData2 = new FormData();
+                formData2.append("file", blob, lastCapturedFilename);
+
+                const res2 = await fetch("https://0x0.st", {
+                    method: "POST",
+                    body: formData2
+                });
+                if (res2.ok) {
+                    const shortUrl = (await res2.text()).trim();
+                    if (shortUrl.startsWith("http")) {
+                        linkInput.value = shortUrl;
+                        copyBtn.disabled = false;
+                        statusEl.innerText = "✅ Կարճ հղումը պատրաստ է․ պատճենեք և տեղադրեք ցանկացած տեղ։";
+                        return;
+                    }
+                }
+            } catch (e2) {
+                console.warn("0x0.st upload failed", e2);
+            }
+
+            statusEl.innerText = "⚠️ Առցանց հղման ծառայությունը հասանելի չէ (ինտերնետի կամ CORS սահմանափակման պատճառով), բայց կարող եք ներբեռնել PNG նկարը։";
+        }
+
+        function openShareModalWithCanvas(canvas, titleText, filename) {
+            lastCapturedDataUrl = canvas.toDataURL("image/png");
+            lastCapturedFilename = filename;
+
+            document.getElementById("shareModalTitle").innerText = titleText;
+            document.getElementById("sharePreviewImg").src = lastCapturedDataUrl;
+            shareModal.style.display = "flex";
+
+            uploadImageForShortLink(canvas);
+        }
+
+        function captureAndShare(type) {
             if (typeof html2canvas === "undefined") {
                 alert("Նկարի պահպանման գործիքը դեռ բեռնվում է, փորձեք մի քանի վայրկյանից։");
                 return;
             }
+
+            if (type === "summary") {
+                const target = document.getElementById("summaryCaptureArea");
+                html2canvas(target, { backgroundColor: "#ffffff", scale: 2 }).then(canvas => {
+                    openShareModalWithCanvas(
+                        canvas,
+                        "📸 Ամփոփիչ Աղյուսակի Սքրինշոթ",
+                        `Qsanak_${currentGameIndex + 1}_Ardyunqner.png`
+                    );
+                });
+                return;
+            }
+
+            // 20-յակի պատուհանների բարձր հստակությամբ սքրինշոթ
             const wasSummaryOpen = (summaryModal.style.display === "flex");
             if (wasSummaryOpen) summaryModal.style.display = "none";
 
+            const wrapper = document.getElementById("boardCaptureWrapper");
             const controlsBar = document.getElementById("controlsBar");
             const answerAreas = document.querySelectorAll(".answer-area");
+
+            // Ժամանակավորապես թաքցնում ենք կոճակներն ու input դաշտերը, փոխարենը ցույց տալիս հստակ տեքստով թիմերի անունները
             controlsBar.style.display = "none";
             answerAreas.forEach(el => el.style.display = "none");
 
-            const wrapper = document.getElementById("boardCaptureWrapper");
-            html2canvas(wrapper, { backgroundColor: "#f4f4f4", scale: 2 }).then(canvas => {
+            for (let t = 1; t <= 3; t++) {
+                const inp = document.getElementById(`name${t}`);
+                const disp = document.getElementById(`nameDisplay${t}`);
+                if (inp && disp) {
+                    disp.innerText = getTeamName(t);
+                    inp.style.display = "none";
+                    disp.style.display = "inline-block";
+                }
+            }
+
+            wrapper.classList.add("capture-hd-mode");
+
+            html2canvas(wrapper, {
+                backgroundColor: "#ffffff",
+                scale: 2,
+                windowWidth: 1200
+            }).then(canvas => {
+                // Վերականգնում ենք սովորական տեսքը
+                wrapper.classList.remove("capture-hd-mode");
                 controlsBar.style.display = "flex";
                 answerAreas.forEach(el => el.style.display = "flex");
+
+                for (let t = 1; t <= 3; t++) {
+                    const inp = document.getElementById(`name${t}`);
+                    const disp = document.getElementById(`nameDisplay${t}`);
+                    if (inp && disp) {
+                        inp.style.display = "inline-block";
+                        disp.style.display = "none";
+                    }
+                }
+
                 if (wasSummaryOpen) summaryModal.style.display = "flex";
 
-                triggerPngDownload(canvas, `Qsanak_${currentGameIndex + 1}_Patuhanner.png`);
+                openShareModalWithCanvas(
+                    canvas,
+                    "🖼️ Բացված 20-յակի Սքրինշոթ",
+                    `Qsanak_${currentGameIndex + 1}_Patuhanner.png`
+                );
             }).catch(() => {
+                wrapper.classList.remove("capture-hd-mode");
                 controlsBar.style.display = "flex";
                 answerAreas.forEach(el => el.style.display = "flex");
+                for (let t = 1; t <= 3; t++) {
+                    const inp = document.getElementById(`name${t}`);
+                    const disp = document.getElementById(`nameDisplay${t}`);
+                    if (inp && disp) {
+                        inp.style.display = "inline-block";
+                        disp.style.display = "none";
+                    }
+                }
                 if (wasSummaryOpen) summaryModal.style.display = "flex";
             });
         }
@@ -1393,7 +1679,6 @@
                     openSummaryModal('completed');
                 }, 900);
             } else {
-                // Միավորը գրանցվելուց 0.9 վրկ անց անմիջապես անցնում է հաջորդ թիմին
                 turnTimeoutId = setTimeout(switchTurn, 900); 
             }
         }
@@ -1416,6 +1701,7 @@
             gameHeader.style.display = "none";
             effectsOverlay.style.display = "none";
             summaryModal.style.display = "none";
+            shareModal.style.display = "none";
             historyStack = [];
 
             allData.forEach((item, index) => {
@@ -1544,7 +1830,6 @@
             
             if(userAnswer.length < 2) return; 
 
-            // Անմիջապես արգելափակում ենք, որ նույն թիմը 2-րդ պատասխան չկարողանա տալ
             setTurnLock(true);
             saveState();
 
